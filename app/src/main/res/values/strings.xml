@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="jarvis_tagline">Voice AI Device &amp; Mission Control</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_subtitle">Authenticate to sync your daily tasks and command history securely across sessions.</string>
+    <string name="nav_jarvis">Jarvis</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_controls">Controls</string>
+    <string name="voice_hint">Ask Jarvis to adjust settings or manage tasks…</string>
+    <string name="mic_content_desc">Tap to speak to Jarvis</string>
+    <string name="mic_stop_desc">Stop listening</string>
+    <string name="tts_toggle_desc">Toggle Jarvis spoken replies</string>
+    <string name="sign_out">Sign out</string>
+    <string name="no_tasks_title">Mission board is clear</string>
+    <string name="no_tasks_subtitle">Tap the mic and say “Add task to review slides at 4 PM” or tap + to create one.</string>
+    <string name="add_task">Add Task</string>
+</resources>

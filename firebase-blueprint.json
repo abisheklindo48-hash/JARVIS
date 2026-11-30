@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "A daily task managed by the user or via Jarvis voice commands.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title (1 to 140 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional task notes (up to 500 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["WORK", "PERSONAL", "HEALTH", "ERRANDS", "GENERAL"],
+          "description": "Task category."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW"],
+          "description": "Task priority level."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion state of the task."
+        },
+        "dueTimeText": {
+          "type": "string",
+          "description": "Optional human-readable due time or schedule label (up to 64 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "title", "category", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "CommandLog": {
+      "title": "CommandLog",
+      "description": "An immutable voice or text command interaction processed by Jarvis.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "transcript": {
+          "type": "string",
+          "description": "User's voice or text command transcript (1 to 500 characters)."
+        },
+        "reply": {
+          "type": "string",
+          "description": "Jarvis AI spoken/text response (1 to 1500 characters)."
+        },
+        "actionSummary": {
+          "type": "string",
+          "description": "Summary of device settings or task actions executed (up to 300 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "transcript", "reply", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/DailyTask"
+      },
+      "description": "User-scoped daily tasks collection."
+    },
+    "/users/{userId}/command_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/CommandLog"
+      },
+      "description": "User-scoped Jarvis voice/text command history."
+    }
+  }
+}

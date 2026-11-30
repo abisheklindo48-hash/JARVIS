@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis",
+  "description": "Voice-controlled AI assistant for managing mobile device settings and daily tasks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
