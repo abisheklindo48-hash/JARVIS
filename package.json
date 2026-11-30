@@ -1,0 +1,6 @@
+{
+  "name": "jarvis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-controlled AI assistant for managing mobile device settings and daily tasks."
+}
